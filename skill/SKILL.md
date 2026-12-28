@@ -13,6 +13,10 @@ Read the plugin manifest in .claude-plugin/plugin.json and inventory commands/, 
 
 Record each component, its dependencies, and any unsupported behavior. Consult [references/mapping.md](references/mapping.md) for conversion details.
 
+## Compare skill contracts
+
+Read [skill portability](references/skill-portability.md) before converting skills. Inspect frontmatter, invocation policy, arguments, resources and delegation. Preserve portable instructions and document unsupported fields. Test explicit and natural invocation separately.
+
 ## Convert
 
 1. Create a fresh output directory. Preserve needed supporting files with relative references, checking that copied paths stay inside the plugin. Avoid copying secrets or unrelated files.
