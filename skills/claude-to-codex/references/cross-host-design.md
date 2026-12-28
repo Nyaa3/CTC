@@ -67,3 +67,22 @@ Generate an index with each skill's name, description, category and source path.
 Offer selection by skill or category, with a dry run before installation. Large catalogs can exceed a host's available skill-description budget, so avoid installing the entire library by default. Check the current host's discovery limits and report any truncation. A marketplace package can group selected skills separately from the full library.
 
 For conversion, choose reuse, generation or adaptation per skill. Compare invocation, metadata and supporting resources before declaring compatibility. Preserve attribution and license notices. Record which skills were checked statically and which were actually loaded by each host.
+
+## Preserve a native integration before adapting
+
+A repository can provide separate host manifests and point both at the same canonical skill directory. Follow each manifest to its actual resources. When both resolve to the same skill, retain that shared source and its supporting files. Check invocation and outputs on each host before calling the behavior equivalent.
+
+A host may also expose older command entry points while the other uses skills. Map the command's purpose, arguments and decision logic to the target skill. Preserve the original entry point for its host. Avoid creating duplicate target skills when a native entry point already covers the same task.
+
+Compare agents, lifecycle hooks and MCP declarations separately. A shared skill directory does not establish equivalent delegation, event timing or external connections. Check each host's declared configuration and observable behavior. Record gaps and alternatives with their limitations.
+
+## Apply the detection result
+
+Run `scripts/detect_host_support.py <plugin-directory>` from the installed skill directory, or use the equivalent absolute script path. Treat the result as an inventory of static evidence.
+
+- For a native candidate, preserve the existing integration and verify representative tasks on both hosts.
+- For a partial integration, retain shared files and adapt only components with a demonstrated gap.
+- For a source-only plugin, look for existing adapters before creating a target integration.
+- For ambiguous or broken declarations, inspect the findings and resolve the uncertainty before choosing a strategy.
+
+Use synthetic examples to test shared skills, missing references, separate skill trees and mixed command/skill packages. Compare explicit invocation, natural requests and related requests that should bypass the skill. Record which installed file was actually read and which cases remain unverified.
