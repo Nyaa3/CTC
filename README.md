@@ -1,6 +1,8 @@
-# claude-to-codex
+# Claude to Codex — Plugin & Skill Converter
 
-A Codex skill for converting local Claude Code plugins into Codex plugin folders. It includes evidence-based evaluation and guidance for improving the converter when new plugin patterns expose defects.
+Convert Claude Code plugins and skills to Codex with a reusable Codex skill. The converter maps commands, agent instructions and MCP configuration, preserves existing Codex integrations where possible, and documents gaps in functional equivalence.
+
+Use it when migrating a local Claude Code plugin to Codex or comparing Claude and Codex skill behavior. The output is a new folder for review; runtime equivalence requires testing.
 
 ## Features
 
@@ -32,6 +34,15 @@ $claude-to-codex Convert ./my-claude-plugin to Codex
 ```
 
 By default, the output is a sibling folder named my-claude-plugin-codex. Review CONVERSION.md for unsupported features and manual checks.
+
+## Example migration
+
+1. Open the target project in Codex and install the skill as shown above.
+2. Provide the local path to the Claude Code plugin.
+3. Review the generated Codex plugin and `CONVERSION.md` for changes, alternatives and unverified behavior.
+4. Run the static validator and test representative prompts in Codex.
+
+The converter adapts Claude slash commands to Codex skills, compares agent delegation options and reports host-specific differences. Existing dual-host integrations should be inspected before rewriting.
 
 ## Evaluation and validation
 
@@ -72,7 +83,7 @@ skill/
 │   ├── mapping.md
 │   ├── feedback.md
 │   ├── cross-host-design.md
-│   └── runtime-verification.md
+│   ├── runtime-verification.md\n│   ├── plugin-fundamentals.md\n│   └── skill-portability.md
 ├── scripts/
 │   ├── validate_plugin.py
 │   └── summarize_runtime.py
