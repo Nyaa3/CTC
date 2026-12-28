@@ -1,4 +1,4 @@
-# CTC — Plugin & Skill Converter
+# CTC — Adaptive skills for plugins, skills, commands & agents Converter
 
 Convert Claude Code plugins and skills to Codex with a reusable Codex skill. The converter maps commands, agent instructions and MCP configuration, preserves existing Codex integrations where possible, and documents gaps in functional equivalence.
 
