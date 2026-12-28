@@ -17,6 +17,17 @@ Read the plugin manifest in .claude-plugin/plugin.json and inventory commands/, 
 
 Record each component, its dependencies, and any unsupported behavior. Consult [references/mapping.md](references/mapping.md) for conversion details.
 
+## Detect existing host integration
+
+Before choosing a conversion strategy, run `scripts/detect_host_support.py <source-plugin>` with Python 3. Resolve the script relative to this skill's installed directory. The detector reads manifests and local references without running source code.
+
+- `preserve_native_candidate` means the declared skill paths are shared or already targeted. Preserve the existing integration and verify each feature's actual behavior.
+- `complete_existing_integration` means some components need comparison or adaptation. Keep shared skills and existing target files, then fill only demonstrated gaps.
+- `adapt_to_target` means no supported target manifest was found. Build the target integration while checking for other existing adapters.
+- `needs_review` or `source_unconfirmed` means evidence is incomplete or ambiguous. Inspect the findings and resolve the uncertainty before making assumptions.
+
+The detector recognizes the Codex compatibility manifest and portable Agent Plugins manifests with the documented schema. It reports static evidence only. Compare commands, agents, hooks and MCP contracts individually even when both manifests exist. Record the strategy, evidence and unverified behavior in `CONVERSION.md`.
+
 ## Compare skill contracts
 
 Read [skill portability](references/skill-portability.md) before converting skills. Inspect frontmatter, invocation policy, arguments, resources and delegation. Preserve portable instructions and document unsupported fields. Test explicit and natural invocation separately.
