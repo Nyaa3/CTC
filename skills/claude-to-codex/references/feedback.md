@@ -35,3 +35,7 @@ Use this sequence for plugin evaluation.
 5. Resume workflow verification when a working execution environment is available. Record observed results and remaining uncertainty.
 
 A similar public report can establish that a symptom has been reported elsewhere. It does not establish a shared root cause. Avoid claiming a fix or full equivalence without a successful relevant test. Keep private paths and account details out of public learning notes.
+
+## When a skill selects the wrong task
+
+Use the [trigger acceptance cases](runtime-verification.md#trigger-acceptance-cases) to separate discovery, file selection and decision failures. Compare the resolved successful read with the intended installed copy. If selection works but the decision fails, repair the instructions or input handling. If a related task triggers the skill, refine its scope. Rerun explicit, natural, near-miss and alternate-decision cases after the change. Missing traces remain inconclusive.
