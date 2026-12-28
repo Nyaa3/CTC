@@ -1,0 +1,5 @@
+{
+  "name": "claude-to-codex",
+  "version": "0.1.0",
+  "description": "Convert Claude Code plugins to Codex with functional mapping and validation."
+}

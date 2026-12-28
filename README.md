@@ -13,6 +13,21 @@ Use it when migrating a local Claude Code plugin to Codex or comparing Claude an
 - Performs static validation and guides diagnosis and regression testing after failures.
 - Guides optional runtime checks, delegation alternatives, and evidence-based reporting.
 
+## Claude Code and Codex support
+
+The same Claude-to-Codex conversion workflow can be run from either host. The repository includes separate plugin manifests and a shared set of instructions. This does not convert Codex plugins back to Claude.
+
+For Claude Code, load the repository as a local plugin:
+
+```bash
+claude --plugin-dir /absolute/path/to/claude-to-codex
+```
+
+Then invoke `/claude-to-codex:claude-to-codex Convert ./my-claude-plugin to Codex`.
+For Codex, use the installation below and invoke `$claude-to-codex`.
+
+The `skill/` directory is the canonical source for the standalone installation. After editing it, run `python3 scripts/sync_skill.py` to refresh the packaged copy in `skills/claude-to-codex/`. Run `python3 scripts/sync_skill.py --check` and `python3 tests/validate_dual_host.py` to verify the package. Live parity still requires testing on both hosts.
+
 ## Installation
 
 Clone the repository and copy the skill into your target project's skills directory. On Linux or macOS, run from the target project:

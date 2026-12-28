@@ -1,0 +1,13 @@
+{
+  "name": "claude-to-codex",
+  "version": "0.1.0",
+  "description": "Convert Claude Code plugins to Codex with functional mapping and validation.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Claude to Codex",
+    "shortDescription": "Convert Claude Code plugins to Codex",
+    "longDescription": "Map plugin behavior, adapt skills and agents, and validate conversion results.",
+    "developerName": "Nyaa3",
+    "category": "Coding"
+  }
+}
