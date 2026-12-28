@@ -93,6 +93,12 @@ python3 -m unittest discover -s skill/tests
 
 Use reproducible failures to improve mappings, instructions and regression tests. The skill does not run in the background. Live behavior still needs verification on each host.
 
+## Report a problem
+
+If CTC fails, produces an incomplete conversion, or behaves differently than expected, please [contact the maintainer through GitHub Issues](https://github.com/Nyaa3/CTC/issues/new). Your report helps improve CTC.
+
+Include the host and version, CTC revision, a minimal reproduction, expected and actual behavior, and any relevant validation results. Share only logs you are comfortable making public. Remove credentials, private paths and project details first. Issues are public.
+
 ## Licensing
 
 Code and skill files are licensed under the [MIT License](LICENSE). This README is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-DOCS.md](LICENSE-DOCS.md) for attribution guidance.
