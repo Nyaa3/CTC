@@ -1,110 +1,98 @@
-# CTC — Adaptive skills for plugins, skills, commands & agents Converter
+# CTC
 
-Convert Claude Code plugins and skills to Codex with a reusable Codex skill. The converter maps commands, agent instructions and MCP configuration, preserves existing Codex integrations where possible, and documents gaps in functional equivalence.
+Adaptive skills for Claude Code and Codex. CTC helps you migrate Claude Code plugins to Codex while running the conversion workflow in either host.
 
-Use it when migrating a local Claude Code plugin to Codex or comparing Claude and Codex skill behavior. The output is a new folder for review; runtime equivalence requires testing.
+## Host and conversion direction
 
-## Features
+| Host | Run CTC | Current conversion direction |
+| --- | --- | --- |
+| Claude Code | Load the local plugin and invoke its skill | Claude Code → Codex |
+| Codex | Install the standalone skill and invoke it | Claude Code → Codex |
 
-- Inventories manifests, commands, agents, skills, MCP configuration, hooks, and supporting files.
-- Converts commands to skills and adapts reusable agent instructions.
-- Creates .codex-plugin/plugin.json and maps supported MCP settings.
-- Writes to a new folder and documents compatibility gaps in CONVERSION.md.
-- Performs static validation and guides diagnosis and regression testing after failures.
-- Guides optional runtime checks, delegation alternatives, and evidence-based reporting.
+The host running CTC and the target of the conversion are separate choices. Both hosts use the shared skill instructions. Codex → Claude conversion is not implemented yet.
 
-## Claude Code and Codex support
+## Getting started
 
-The same Claude-to-Codex conversion workflow can be run from either host. The repository includes separate plugin manifests and a shared set of instructions. This does not convert Codex plugins back to Claude.
-
-For Claude Code, load the repository as a local plugin:
+Clone the repository once, then follow the instructions for your host.
 
 ```bash
-claude --plugin-dir /absolute/path/to/claude-to-codex
+git clone https://github.com/Nyaa3/CTC.git
 ```
 
-Then invoke `/claude-to-codex:claude-to-codex Convert ./my-claude-plugin to Codex`.
-For Codex, use the installation below and invoke `$claude-to-codex`.
+### Claude Code
 
-The `skill/` directory is the canonical source for the standalone installation. After editing it, run `python3 scripts/sync_skill.py` to refresh the packaged copy in `skills/claude-to-codex/`. Run `python3 scripts/sync_skill.py --check` and `python3 tests/validate_dual_host.py` to verify the package. Live parity still requires testing on both hosts.
-
-## Installation
-
-Clone the repository and copy the skill into your target project's skills directory. On Linux or macOS, run from the target project:
+From the directory containing the clone, start Claude Code with the local plugin:
 
 ```bash
-git clone https://github.com/Nyaa3/claude-to-codex.git /tmp/claude-to-codex
+claude --plugin-dir "$(pwd)/CTC"
+```
+
+In Claude Code, invoke the plugin skill with your source path:
+
+```text
+/claude-to-codex:claude-to-codex Convert ./my-claude-plugin to Codex
+```
+
+### Codex
+
+From your target project, copy the standalone skill from the cloned repository. Replace the source path with the location of your clone.
+
+```bash
 mkdir -p .agents/skills
-cp -R /tmp/claude-to-codex/skill .agents/skills/claude-to-codex
+cp -R /absolute/path/to/CTC/skill .agents/skills/claude-to-codex
 ```
 
-On Windows, copy the repository's skill folder to .agents/skills/claude-to-codex in your project. Start a new Codex session if the skill is not listed yet.
-
-## Usage
-
-In Codex, provide the source plugin path:
+Start a new Codex session if the skill is not listed, then invoke it.
 
 ```text
 $claude-to-codex Convert ./my-claude-plugin to Codex
 ```
 
-By default, the output is a sibling folder named my-claude-plugin-codex. Review CONVERSION.md for unsupported features and manual checks.
+## What the workflow does
 
-## Example migration
+- Inventories plugin manifests, commands, agents, skills, MCP configuration, hooks and supporting files.
+- Maps commands to skills and adapts reusable agent instructions, preserving behavior where possible.
+- Creates `.codex-plugin/plugin.json` and adapts supported MCP settings.
+- Preserves existing integrations where possible and records unsupported features and alternatives in `CONVERSION.md`.
+- Writes a new output folder, normally `my-claude-plugin-codex`, and performs static validation.
 
-1. Open the target project in Codex and install the skill as shown above.
-2. Provide the local path to the Claude Code plugin.
-3. Review the generated Codex plugin and `CONVERSION.md` for changes, alternatives and unverified behavior.
-4. Run the static validator and test representative prompts in Codex.
+The source plugin is left unchanged. Review the output and its conversion report before use. Hooks, delegation, permissions and host-specific tools may need manual adaptation.
 
-The converter adapts Claude slash commands to Codex skills, compares agent delegation options and reports host-specific differences. Existing dual-host integrations should be inspected before rewriting.
+## Verification on either host
 
-## Evaluation and validation
-
-The skill guides Codex to diagnose failures, repair the output, and rerun checks. When maintaining the skill, changes to instructions or the validator should be backed by reproducible cases. Permanent changes require write access to the skill. The skill does not run in the background.
-
-Run the static validator with Python 3.9 or later:
+From the CTC repository root, run the static validator with Python 3.9 or later:
 
 ```bash
-python3 .agents/skills/claude-to-codex/scripts/validate_plugin.py ./my-claude-plugin-codex
+python3 skill/scripts/validate_plugin.py /absolute/path/to/my-claude-plugin-codex
 ```
 
-Static validation does not verify runtime behavior. Review the converted instructions and MCP configuration before use. Hooks and unsupported features are recorded for review.
+Static checks do not establish runtime equivalence. When authorized, test representative explicit and natural prompts in the target host, check a related negative prompt, and inspect actual tool results. Record unavailable checks as inconclusive.
 
-## Runtime verification
-
-When authorized, test explicit and natural skill triggers in an isolated project. Check a related negative prompt and inspect actual command results. Marketplace installation and standalone skill discovery are separate checks.
-
-Codex JSONL output can be summarized with
+Codex JSONL events can be summarized with:
 
 ```bash
-python3 .agents/skills/claude-to-codex/scripts/summarize_runtime.py events.jsonl --skill example-skill
+python3 skill/scripts/summarize_runtime.py events.jsonl --skill example-skill
 ```
 
-The summary reports observable signals. A successful turn alone does not establish equivalence. For custom agents, correlate child session metadata using `--child-metadata` and `--expected-role` when available. See [runtime verification](skill/references/runtime-verification.md) for limitations and alternatives. Logs may contain private information. Model runs can consume tokens.
+For custom agents, correlate child session metadata using `--child-metadata` and `--expected-role` when available. On Claude Code, record observed tool results using the [host execution guide](skill/references/host-execution.md). Codex event summaries cannot establish Claude runtime behavior. Logs may contain private information and model runs can consume tokens.
 
-Run regression tests from the repository with
+See [runtime verification](skill/references/runtime-verification.md) for limitations and alternatives.
+
+## Maintaining the shared skill
+
+The canonical standalone source is `skill/`. The Codex package uses the synchronized copy in `skills/claude-to-codex/`. Claude Code loads the repository through `.claude-plugin/plugin.json`, and Codex uses `.codex-plugin/plugin.json`.
+
+After editing the shared skill, run from the repository root:
 
 ```bash
+python3 scripts/sync_skill.py
+python3 scripts/sync_skill.py --check
+python3 tests/validate_dual_host.py
 python3 -m unittest discover -s skill/tests
 ```
 
-## Structure
-
-```text
-skill/
-├── SKILL.md
-├── references/
-│   ├── mapping.md
-│   ├── feedback.md
-│   ├── cross-host-design.md
-│   ├── runtime-verification.md\n│   ├── plugin-fundamentals.md\n│   └── skill-portability.md
-├── scripts/
-│   ├── validate_plugin.py
-│   └── summarize_runtime.py
-└── tests/
-```
+Use reproducible failures to improve mappings, instructions and regression tests. The skill does not run in the background. Live behavior still needs verification on each host.
 
 ## Licensing
 
-Code and skill files are licensed under the [MIT License](LICENSE). The README is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-DOCS.md](LICENSE-DOCS.md) for attribution guidance.
+Code and skill files are licensed under the [MIT License](LICENSE). This README is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-DOCS.md](LICENSE-DOCS.md) for attribution guidance.
